@@ -1,0 +1,229 @@
+body {
+    margin: 0;
+    padding: 0;
+    font-family: Arial, sans-serif;
+}
+
+#map {
+    height: 80vh; /* Peta memakan 80% tinggi layar */
+    width: 95%;
+    margin: 20px auto;
+    border-radius: 12px;
+    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+}
+
+/* Container Ikon Lingkaran */
+.custom-marker {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Lingkaran Marker */
+.marker-pin {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%; /* Membuat Bulat Sempurna */
+    color: white;
+    font-weight: bold;
+    font-family: Arial, sans-serif;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 2px solid white;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.3);
+    font-size: 14px;
+}
+
+/* Popup Styling */
+.popup-content h3 {
+    margin: 0 0 5px 0;
+    color: #333;
+}
+.popup-content p {
+    margin: 3px 0;
+    font-size: 13px;
+    color: #555;
+}
+
+/* Tombol WA di Pop-up */
+/* Font Global */
+body {
+    font-family: 'Inter', sans-serif;
+    background-color: #f4f7f6;
+}
+
+/* Container Pop-up Leaflet Custom */
+.leaflet-popup-content-wrapper {
+    border-radius: 16px;
+    padding: 0;
+    overflow: hidden;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.1);
+}
+
+.leaflet-popup-content {
+    margin: 0;
+    width: 250px !important;
+}
+
+/* Desain Kartu Informasi di Dalam Pop-up */
+.card-kos {
+    padding: 16px;
+}
+
+.card-kos h3 {
+    margin: 0;
+    font-size: 18px;
+    font-weight: 700;
+    color: #1a202c;
+    letter-spacing: -0.5px;
+}
+
+.tag-kategori {
+    display: inline-block;
+    padding: 2px 8px;
+    border-radius: 6px;
+    font-size: 10px;
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-top: 4px;
+}
+
+.tag-putri { background: #ffe5f0; color: #d53f8c; }
+.tag-putra { background: #e0f2fe; color: #0284c7; }
+.tag-campuran { background: #f3e8ff; color: #7e22ce; }
+
+.card-kos .harga {
+    font-size: 20px;
+    font-weight: 700;
+    color: #2d3748;
+    margin: 12px 0 4px 0;
+}
+
+.card-kos .per-bulan {
+    font-size: 12px;
+    color: #718096;
+    font-weight: 400;
+}
+
+.card-kos .fasilitas {
+    font-size: 13px;
+    color: #4a5568;
+    margin-top: 8px;
+    line-height: 1.5;
+}
+
+/* Tombol WA Profesional */
+.btn-wa {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: #075e54;
+    color: white !important;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 15px;
+    transition: all 0.2s ease;
+}
+
+.btn-wa:hover {
+    background-color: #128c7e;
+    transform: translateY(-2px);
+}
+
+.btn-rute {
+    flex: 1; /* Tombol Rute lebih kecil */
+    background-color: #3182ce;
+    color: white !important;
+    text-decoration: none;
+    padding: 10px;
+    border-radius: 10px;
+    font-size: 13px;
+    font-weight: 600;
+    text-align: center;
+    transition: 0.2s;
+}
+
+.btn-rute:hover {
+    background-color: #2b6cb0;
+    transform: translateY(-2px);
+}
+
+
+
+
+
+
+/* Tombol Filter Jenis Kos(P/L/C) */
+.filter-container {
+    position: absolute;
+    top: 80px;
+    left: 50%;
+    transform: translateX(-50%);
+    z-index: 1000;
+    display: flex;
+    gap: 10px;
+    background: rgba(255, 255, 255, 0.9);
+    padding: 10px;
+    border-radius: 30px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+}
+
+.filter-container button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 20px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: 0.3s;
+}
+
+.btn-pink { background: #e91e63; color: white; }
+.btn-blue { background: #2196f3; color: white; }
+.btn-purple { background: #9c27b0; color: white; }
+
+.filter-container button:hover {
+    opacity: 0.8;
+    transform: scale(1.05);
+}
+
+/* Styling Label Nama Kampus */
+.label-kampus {
+    background-color: white;
+    border: 2px solid #333;
+    border-radius: 4px;
+    color: #333;
+    font-weight: bold;
+    padding: 2px 6px;
+    font-size: 12px;
+    box-shadow: 0 2px 4px rgba(0,0,0,0.2);
+}
+
+/* Menghilangkan panah kecil di tooltip agar lebih rapi */
+.leaflet-tooltip-top:before {
+    border-top-color: #333;
+}
+
+/* Efek sedikit glow pada icon kampus agar menonjol */
+.leaflet-marker-icon[src*="png"] {
+    filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.8));
+}
+
+/* Styling Label Nama Tempat yang Hemat Ruang */
+.label-tempat-futuristik {
+    max-width: 80px;         /* Batasi lebar teks agar tidak memanjang */
+    word-wrap: break-word;    /* Bungkus teks jika terlalu panjang */
+    white-space: normal;      /* Biarkan teks membungkus */
+    background: rgba(0, 0, 0, 0.7); /* Background gelap transparan */
+    border-radius: 4px;       /* Sudut melengkung */
+    color: #fff;              /* Teks putih */
+    font-weight: bold;        /* Teks tebal */
+    padding: 2px 4px;         /* Spasi dalam */
+    font-size: 11px;          /* Ukuran teks lebih kecil */
+    box-shadow: 0 1px 3px rgba(0,0,0,0.4);
+    text-align: center;       /* Rata tengah */
+}
+

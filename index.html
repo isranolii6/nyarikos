@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Peta Kos Gorontalo</title>
+    
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" />
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+
+    <h2 style="text-align: center;">Pemetaan Kos Sekitar Kampus di Provinsi Gorontalo</h2>
+
+    <div class="filter-container">
+    <button onclick="filterKos('Semua')">Semua</button>
+    <button onclick="filterKos('Putri')" class="btn-pink">Hanya Putri</button>
+    <button onclick="filterKos('Putra')" class="btn-blue">Hanya Putra</button>
+    <button onclick="filterKos('Campuran')" class="btn-purple">Campuran</button>
+</div>
+
+    <div id="map"></div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    
+    <script>
+        var map = L.map('map').setView([0.5435, 123.0568], 14);
+L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png').addTo(map);
+
+const SUPABASE_URL = "https://zrcyghebmjufkgdkqnll.supabase.co";
+const SUPABASE_KEY = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InpyY3lnaGVibWp1ZmtnZGtxbmxsIiwicm9sZSI6ImFub24iLCJpYXQiOjE3Nzg0MDkyMzUsImV4cCI6MjA5Mzk4NTIzNX0.3_-Ubg-C5wq_sNmGYNrCCRQX1ggZam-fhZsj1ijA7WM"; // Gunakan Key lengkap Anda
+
+let semuaMarker = L.layerGroup().addTo(map); // Tempat menampung semua titik
+let dataKosGlobal = []; // Tempat menyimpan data dari database
+
+async function ambilDataKos() {
+    const response = await fetch(`${SUPABASE_URL}/rest/v1/data_kos`, {
+        headers: { "apikey": SUPABASE_KEY, "Authorization": `Bearer ${SUPABASE_KEY}` }
+    });
+    dataKosGlobal = await response.json();
+    tampilkanKos('Semua'); // Tampilkan semua saat pertama buka
+}
+
+function tampilkanKos(kategoriTerpilih) {
+    semuaMarker.clearLayers(); // Hapus semua titik lama di peta
+
+    // Pasang semua Marker di Leaflet
+    dataKosGlobal.forEach(kos => {
+    if (kategoriTerpilih === 'Semua' || kos.kategori === kategoriTerpilih) {
+        const marker = L.marker([kos.lat, kos.long], { 
+            icon: getCustomIcon(kos.kategori) 
+        });
+        
+        
+        // Tentukan class tag berdasarkan kategori
+        let tagClass = kos.kategori === 'Putri' ? 'tag-putri' : (kos.kategori === 'Putra' ? 'tag-putra' : 'tag-campuran');
+
+
+    // 1. Ambil data Plus Code dari kolom supabase
+    const pc= kos.plus_code ? kos.plus_code.trim() : "";
+    const nama = encodeURIComponent(kos.nama);
+    // 2. Buat Logika Link: Jika Plus Code ada, pakai Plus Code. Jika tidak, pakai LatLong.
+    let linkRute;
+    if (pc) {
+        // Format: search/PlusCode+Kota+(Nama)
+        // Kita tambah "Gorontalo" agar pencarian global Google lebih akurat
+        linkRute = `https://www.google.com/maps/search/${encodeURIComponent(pc)}+Gorontalo+(${nama})`;
+    } else {
+        // Fallback jika lupa input Plus Code
+        linkRute = `https://www.google.com/maps/search/?api=1&query=${kos.lat},${kos.long}(${nama})`;
+    }
+
+        marker.bindPopup(`
+            <div class="card-kos">
+                <h3><center>${kos.nama}</center></h3>
+                <center><div class="tag-kategori ${tagClass}">${kos.kategori}</div></center>
+                <div class="harga">Rp ${kos.harga.toLocaleString()}<span class="per-bulan">/bulan</span></div>
+                <p class="fasilitas">📍 ${kos.alamat}<br>🛏️ ${kos.fasilitas || 'Fasilitas standar'}</p>
+                <a href="https://wa.me/${kos.whatsapp}" target="_blank" class="btn-wa">
+                    Hubungi Pemilik
+                </a>
+                <a href="${linkRute}" target="_blank" class="btn-wa">
+                Lihat Rute (Maps) </a>
+        
+            </div>
+        `);
+        
+        marker.addTo(semuaMarker);
+    }
+});
+}
+
+function filterKos(kategori) {
+    tampilkanKos(kategori);
+}
+
+// Tambahkan fungsi getCustomIcon yang sudah kita buat di Minggu 3 di sini...
+function getCustomIcon(kategori) {
+    let warna = kategori === "Putri" ? "#e91e63" : (kategori === "Putra" ? "#2196f3" : "#9c27b0");
+    let huruf = kategori === "Putri" ? "P" : (kategori === "Putra" ? "L" : "C");
+    return L.divIcon({
+        className: 'custom-marker',
+        html: `<div class="marker-pin" style="background-color: ${warna}">${huruf}</div>`,
+        iconSize: [32, 32], iconAnchor: [16, 16]
+    });
+}
+
+ambilDataKos();
+     
+// 1. Data Tempat Penting (Kampus)
+const tempatPenting = [
+    { nama: "UNG\nKampus 1", lat: 0.5566434148147724, long: 123.0635422571291},
+    { nama: "UNG\nKampus 2", lat: 0.5499657726027539, long: 123.05578765843671},
+    { nama: "UNG\nKampus 3", lat: 0.5705128581896091, long: 123.06002419435274},
+    { nama: "UNG\nKampus 4", lat: 0.5545823651724898, long: 123.13660175472022},
+    { nama: "IAIN\nGorontalo", lat: 0.5431847862197963, long: 123.06711494915906},
+    { nama: "UMGo", lat: 0.6206780077175865, long: 123.01570327116427},
+    { nama: "Univ. Gorontalo\n(UG)", lat: 0.6274329638556055, long: 122.9840838153429}
+];
+tampilkanTempatPenting();
+
+// 2. Fungsi untuk Menampilkan Tempat Penting ke Peta
+function tampilkanTempatPenting() {
+    tempatPenting.forEach(tp => {
+        const iconTempat = L.icon({
+            
+            iconSize: [36, 36], // Ukuran icon
+            iconAnchor: [18, 18],
+        });
+
+        L.marker([tp.lat, tp.long])
+            .addTo(map)
+            .bindTooltip(tp.nama, { 
+                permanent: true,       // Teks muncul terus
+                direction: 'down',      // Posisi teks di atas icon
+                className: 'label-tempat-futuristik' // Kelas CSS baru
+            });
+    });
+}
+
+// Panggil fungsi ini setelah peta diinisialisasi
+tampilkanTempatPenting();
+
+    </script>
+</body>
+</html>
